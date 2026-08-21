@@ -1,0 +1,161 @@
+:root{
+  --bg:#0b0d12; --panel:#11141a; --text:#f1f5f9; --muted:#98a2b3;
+  --brand:#ff6b6b; --brand-2:#6b9bff; --ring:rgba(255,107,107,.35);
+  --maxw:1140px; --radius:16px; --space:clamp(16px,1.6vw,28px);
+  --fs-hero:clamp(28px,5.2vw,52px); --fs-h2:clamp(20px,2.4vw,30px);
+  --fs-body:clamp(14px,1.15vw,16px);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f6f7fb; --panel:#ffffff; --text:#0f172a; --muted:#475569;
+    --brand:#e25555; --brand-2:#3b82f6; --ring:rgba(226,85,85,.22);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f6f7fb; --panel:#ffffff; --text:#0f172a; --muted:#475569;
+  --brand:#e25555; --brand-2:#3b82f6; --ring:rgba(226,85,85,.22);
+}
+*{box-sizing:border-box}
+html{ scroll-behavior:smooth }
+html,body{
+  margin:0; padding:0; color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 95% -10%,rgba(255,107,107,.10),transparent),
+    radial-gradient(800px 420px at -10% 110%,rgba(107,155,255,.10),transparent),
+    var(--bg);
+  font: 400 var(--fs-body)/1.65 system-ui, -apple-system, Segoe UI, Inter, Roboto, Arial, sans-serif;
+}
+a{ color:var(--text); text-decoration:none }
+a:hover{ text-decoration:underline }
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--space) }
+header{
+  position:sticky; top:0; z-index:40;
+  background: color-mix(in oklab, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(150%) blur(10px);
+  border-bottom:1px solid color-mix(in oklab, var(--text) 10%, transparent);
+}
+.nav{ height:66px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:700 }
+.dot{ width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:0 0 0 6px var(--ring) }
+nav ul{ display:flex; gap:18px; list-style:none; margin:0; padding:0 }
+nav a{ position:relative; opacity:.95; padding:6px 2px; }
+nav a::after{ content:""; position:absolute; left:0; bottom:-6px; height:2px; width:0%; background:linear-gradient(90deg,var(--brand),var(--brand-2)); transition: width .22s ease; }
+nav a:hover::after{ width:100% }
+
+.brand{ order:1 }
+nav[aria-label="Primary navigation"]{ order:2 }
+.nav-actions{ order:3; display:flex; align-items:center; gap:8px }
+.nav-toggle{
+  display:none; align-items:center; justify-content:center; width:38px; height:38px; padding:0;
+  border:1px solid color-mix(in oklab, var(--text) 14%, transparent); border-radius:10px;
+  background:transparent; color:var(--text); cursor:pointer;
+}
+
+@media (max-width:720px){
+  .nav{ flex-wrap:wrap; height:auto; min-height:66px; padding:12px 0; row-gap:10px }
+  .nav-actions{ order:2; margin-left:auto }
+  .nav-toggle{ display:inline-flex }
+  nav[aria-label="Primary navigation"]{
+    order:3; flex-basis:100%; max-height:0; overflow:hidden; transition:max-height .25s ease;
+  }
+  nav[aria-label="Primary navigation"].open{ max-height:320px }
+  nav[aria-label="Primary navigation"] ul{ flex-direction:column; gap:2px; padding:4px 0 10px }
+  nav[aria-label="Primary navigation"] a{ display:block; padding:10px 6px }
+}
+
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; cursor:pointer;
+  border:1px solid color-mix(in oklab, var(--text) 14%, transparent);
+  background:linear-gradient(135deg,var(--brand),#ff8c6b); color:#0b0d12;
+  box-shadow:0 10px 28px rgba(0,0,0,.35); transition: transform .18s ease, box-shadow .18s ease;
+}
+.btn:hover{ transform:translateY(-2px); box-shadow:0 16px 40px rgba(0,0,0,.45) }
+.btn.ghost{ background:transparent; color:var(--text) }
+
+section{ padding: calc(var(--space) * 2) 0 }
+.card{
+  background: color-mix(in oklab, var(--panel) 96%, transparent);
+  border:1px solid color-mix(in oklab, var(--text) 10%, transparent);
+  border-radius:var(--radius); padding: calc(var(--space) * 1.2);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  transition: transform .28s ease, box-shadow .28s ease, opacity .3s ease;
+}
+.card:hover{ transform:translateY(-3px); box-shadow:0 18px 48px rgba(0,0,0,.5) }
+
+h1{ font-size:var(--fs-hero); line-height:1.15; margin:0 0 8px; letter-spacing:-.02em }
+h2{ font-size:var(--fs-h2); margin:0 0 10px; letter-spacing:-.01em }
+h3{ margin:0 0 6px; font-size:18px }
+.muted{ color:var(--muted) }
+
+.grid{ display:grid; gap:var(--space) }
+.two{ grid-template-columns:1.2fr 1fr }
+@media (max-width:960px){ .two{ grid-template-columns:1fr } }
+
+.pill{ display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid color-mix(in oklab, var(--text) 12%, transparent); margin:4px 6px 0 0; font-size:13px; transition: transform .18s ease, background .18s ease, border-color .18s ease }
+.pill:hover{ transform:translateY(-2px); background: color-mix(in oklab, var(--brand) 12%, transparent); border-color: color-mix(in oklab, var(--brand) 40%, transparent) }
+.list{ display:grid; gap:14px; padding-left:18px }
+.kpis{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px }
+.kpi{ background: color-mix(in oklab, var(--panel) 92%, transparent); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); padding:8px 10px; border-radius:10px; font-size:13px; color:var(--muted) }
+
+/* HERO */
+.hero{ position:relative; overflow:hidden; border-radius: calc(var(--radius) + 8px); min-height:360px;
+  background:
+    radial-gradient(220px 220px at 70% 50%, rgba(255,107,107,.25), transparent 60%),
+    radial-gradient(340px 340px at 70% 50%, rgba(255,107,107,.15), transparent 60%),
+    radial-gradient(480px 480px at 70% 50%, rgba(107,155,255,.12), transparent 62%),
+    linear-gradient(180deg, rgba(11,13,18,.4), rgba(11,13,18,.7));
+}
+
+.ring{
+  position:absolute; border-radius:50%; border:2px solid rgba(255,107,107,0.12); pointer-events:none;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.25));
+}
+@media (max-width:640px){ .ring{ display:none } }
+
+.avatar{
+  width:160px; height:160px; border-radius:50%; object-fit:cover; background:#0b0d12;
+  border:2px solid color-mix(in oklab, var(--text) 18%, transparent);
+  box-shadow:0 12px 28px rgba(0,0,0,.35); transform:translateZ(0);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.avatar:hover{ transform:scale(1.05); box-shadow:0 18px 50px rgba(0,0,0,.45) }
+.avatar-float{ animation: bob 3.2s ease-in-out infinite alternate }
+@media (max-width:480px){ .avatar{ width:128px; height:128px } }
+
+.avatar-fallback{
+  display:flex; align-items:center; justify-content:center;
+  font-size:56px; font-weight:700; color:#fff; user-select:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+}
+@media (max-width:480px){ .avatar-fallback{ font-size:40px } }
+
+.skills-track{ display:flex; gap:12px; overflow:auto; padding:10px 0 2px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch }
+.skills-track .pill{ scroll-snap-align:center; white-space:nowrap }
+
+.reveal{ opacity:0; transform:translateY(18px) }
+.reveal.is-visible{ opacity:1; transform:translateY(0); transition:opacity .6s ease, transform .6s ease }
+
+.stats{ display:flex; gap:24px; flex-wrap:wrap; margin-top:14px }
+.stat{ min-width:120px }
+.stat .num{ font-size:28px; font-weight:700 }
+.stat .lab{ color:var(--muted); font-size:13px }
+
+@keyframes spin{ to{ transform:rotate(360deg) } }
+@keyframes bob{ to{ transform:translateY(8px) } }
+@keyframes blink{ 0%,50%,100%{opacity:1} 25%,75%{opacity:0} }
+#typewriter::after{ content:'|'; animation:blink 0.8s infinite; }
+@keyframes scrollDown{ 0%{transform:translateY(0)} 50%{transform:translateY(6px)} 100%{transform:translateY(0)} }
+
+/* PROJECT GRID */
+.projects-grid{ display:grid; gap:var(--space); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+@media (max-width:360px){ .projects-grid{ grid-template-columns:1fr } }
+
+/* Modal */
+.modal{ display:none; position:fixed; inset:0; z-index:80; align-items:center; justify-content:center; background:rgba(0,0,0,0.72); padding:24px; }
+.modal.open{ display:flex }
+.modal-card{ background:var(--panel); padding:var(--space); border-radius:12px; max-width:780px; width:100%; box-shadow:0 30px 80px rgba(0,0,0,.6); color:var(--text) }
+
+/* footer */
+.footer{ color:var(--muted); border-top:1px solid color-mix(in oklab, var(--text) 10%, transparent); padding: var(--space) 0 calc(var(--space)*2) }
+
+@media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important } .reveal,.reveal.is-visible{ opacity:1!important; transform:none!important } }

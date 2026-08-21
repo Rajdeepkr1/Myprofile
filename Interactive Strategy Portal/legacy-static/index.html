@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emberline</title>
+<meta name="description" content="An interactive troop dossier for the fictional mobile strategy game Emberline, with animated stat bars and live search/filter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="hero">
+  <svg class="hero-contours" width="100%" height="100%" preserveAspectRatio="none">
+    <defs>
+      <pattern id="contours" width="120" height="120" patternUnits="userSpaceOnUse">
+        <path d="M-10 60 Q 30 10, 70 60 T 150 60" fill="none" stroke="var(--line-strong)" stroke-width="1"/>
+        <path d="M-10 90 Q 30 40, 70 90 T 150 90" fill="none" stroke="var(--line)" stroke-width="1"/>
+        <path d="M-10 30 Q 30 -20, 70 30 T 150 30" fill="none" stroke="var(--line)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#contours)"/>
+  </svg>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Frontier Command Field Manual</p>
+    <h1 class="wordmark">EMBER<em>LINE</em></h1>
+    <p class="tagline">The scorched border between the Ironclad Vanguard and the Ashfall Raiders never sits still. This dossier tracks every unit worth fielding along it &mdash; search the roster, filter by role and rarity, and read the line before you commit troops.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="num" id="statTotal">20</span><span class="lbl">Units Catalogued</span></div>
+      <div class="hero-stat"><span class="num">3</span><span class="lbl">Factions</span></div>
+      <div class="hero-stat"><span class="num">5</span><span class="lbl">Combat Roles</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="filterbar">
+  <div class="filterbar-inner">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="Search unit, faction, or trait&hellip;" autocomplete="off">
+    </div>
+    <div class="chip-group" id="typeChips" role="group" aria-label="Filter by role"></div>
+    <div class="chip-group" id="rarityChips" role="group" aria-label="Filter by rarity"></div>
+    <div class="sort-field">
+      <label for="sortSelect">Sort</label>
+      <select id="sortSelect">
+        <option value="name">Name</option>
+        <option value="atk">Attack</option>
+        <option value="def">Defense</option>
+        <option value="hp">Vitality</option>
+        <option value="spd">Speed</option>
+        <option value="cost">Cost</option>
+      </select>
+      <button class="sort-dir" id="sortDir" data-dir="asc" aria-label="Toggle sort direction">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <p class="result-row" id="resultRow">Showing 20 of 20 units</p>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  Emberline is a fictional strategy campaign built for this demo &mdash; every unit, faction, and stat block is invented for the purpose of this interface.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
